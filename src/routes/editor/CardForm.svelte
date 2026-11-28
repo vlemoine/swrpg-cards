@@ -1,13 +1,13 @@
 <script lang="ts">
-  import Button from '$lib/common/Button.svelte';
-  import FormDatalist from '$lib/common/FormDatalist.svelte';
-  import FormInput from '$lib/common/FormInput.svelte';
-  import FormSelect from '$lib/common/FormSelect.svelte';
-  import { attributes, npcTypes, ranges, skills, weaponTypes } from '$lib/data/objects';
-  import { NPC, Weapon, type Skill } from '$lib/data/types';
+  import Button from '#lib/common/Button.svelte';
+  import FormDatalist from '#lib/common/FormDatalist.svelte';
+  import FormInput from '#lib/common/FormInput.svelte';
+  import FormSelect from '#lib/common/FormSelect.svelte';
+  import { attributes, npcTypes, ranges, skills, weaponTypes } from '#lib/data/objects';
+  import { NPC, Weapon, type Skill } from '#lib/data/types';
   import Section from './Section.svelte';
   import Dice from '../Dice.svelte';
-  import FormTextarea from '$lib/common/FormTextarea.svelte';
+  import FormTextarea from '#lib/common/FormTextarea.svelte';
 
   let { editData = $bindable(new NPC()), onSave = () => {} } = $props();
   let EditData = $state(editData);

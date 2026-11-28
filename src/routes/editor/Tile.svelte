@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { NPC } from '$lib/data/types';
+	import type { NPC } from '#lib/data/types';
 	interface Props {
 		data: NPC;
 		onEdit: () => object;

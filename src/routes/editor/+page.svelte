@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import npc from '$lib/data/npc';
-	import { NPC } from '$lib/data/types';
+	import npc from '#lib/data/npc';
+	import { NPC } from '#lib/data/types';
 	import CardForm from './CardForm.svelte';
 	import Tile from './Tile.svelte';
 	import Toast from '../../lib/common/Toast.svelte';
-	import Button from '$lib/common/Button.svelte';
-	import Header from '$lib/common/Header.svelte';
-	import LinkBtn from '$lib/common/LinkBtn.svelte';
+	import Button from '#lib/common/Button.svelte';
+	import Header from '#lib/common/Header.svelte';
+	import LinkBtn from '#lib/common/LinkBtn.svelte';
 
 	const npcs: NPC[] = npc;
 	let view = $state('default');
