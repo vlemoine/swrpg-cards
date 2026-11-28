@@ -33,7 +33,6 @@
 		} else {
 			npcObject = { ...new NPC() };
 		}
-		console.log('NPCOBJECT:', npcObject);
 		view = 'edit';
 	};
 
