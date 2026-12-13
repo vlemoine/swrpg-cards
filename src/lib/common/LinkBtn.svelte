@@ -11,7 +11,6 @@
 		border: 1px solid white;
 		color: #fff;
 		corner-shape: bevel;
-		margin-left: 0.5rem;
 		padding: 0.5rem;
 		&:hover {
 			background-color: color-mix(in oklab, var(--button-color, var(--navy)), white 10%);

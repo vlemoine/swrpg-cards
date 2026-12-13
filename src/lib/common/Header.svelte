@@ -13,6 +13,7 @@
 		background-color: var(--red);
 		box-shadow: 0 0.25rem 0.5rem #0003;
 		display: flex;
+		gap: 0.5rem;
 		padding: 1rem;
 		position: sticky;
 		top: 0;

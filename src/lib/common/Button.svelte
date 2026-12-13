@@ -11,6 +11,7 @@
 		title?: string;
 		center?: boolean;
 		class?: string;
+		icon?: boolean;
 	}
 	let {
 		children,
@@ -20,11 +21,12 @@
 		type = 'button',
 		title,
 		center,
-		class: cls
+		class: cls,
+		icon
 	}: Props = $props();
 </script>
 
-<button {type} {onclick} class:hex class:center class={cls} style:--button-color={color} {title}
+<button {type} {onclick} class:hex class:center class:icon class={cls} style:--button-color={color} {title}
 	><span>{@render children?.()}</span></button
 >
 
@@ -44,6 +46,9 @@
 		&.hex {
 			border: 1px solid #fff;
 			border-radius: 0.5rem;
+		}
+		&.icon {
+			padding: 0.5rem;
 		}
 		&.remove {
 			--btn-pl: 0.67rem;

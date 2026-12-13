@@ -1,22 +1,24 @@
 <script lang="ts">
 	import Header from '#lib/common/Header.svelte';
-	import npc from '#lib/data/npc';
-	import type { NPC } from '#lib/data/types';
+	import npc from '#lib/data/npc.ts';
+	import type { NPC } from '#lib/data/types.ts';
 	import { resolve } from '$app/paths';
 	import Card from './Card.svelte';
 	import LinkBtn from '#lib/common/LinkBtn.svelte';
 	import Sidebar from './Sidebar.svelte';
+  import Button from '#lib/common/Button.svelte';
+
 
 	const npcs: NPC[] = npc.sort((a:NPC,b:NPC) => a.name.localeCompare(b.name));
 	const FilteredList: NPC[] = $state(npcs);
 	let showSidebar: boolean = $state(false);
 	
-	const toggleSelection = (target) => {
+	const toggleSelection = (target: unknown) => {
 		let targetIndex = FilteredList.findIndex((f) => f.name === target);
 		if (targetIndex >= 0) {
 			FilteredList.splice(targetIndex, 1);
 		} else {
-			FilteredList.push(npcs.find((n) => n.name === target));
+			FilteredList.push(npcs.find((n) => n.name === target) as NPC);
 			FilteredList.sort((a:NPC,b:NPC) => a.name.localeCompare(b.name));
 		}
 	};
@@ -38,7 +40,7 @@
 	<LinkBtn href={resolve('/editor')} title="Edit cards">
 		<i class="fa-sharp fa-solid fa-pen"></i>
 	</LinkBtn>
-	<button aria-label="Toggle Sidebar" class="icon-btn" onclick={() => showSidebar = !showSidebar}><i class="fa-solid fa-bars"></i></button>
+	<Button title="Toggle Sidebar" hex icon onclick={() => showSidebar = !showSidebar}><i class="fa-solid fa-bars"></i></Button>
 </Header>
 <div class="page-preview">
 	{#each FilteredList as data, i (i)}
