@@ -1,86 +1,121 @@
 <script lang="ts">
-	import npc from '#lib/data/npc';
-	import type { NPC } from '#lib/data/types';
-	import type { MouseEventHandler } from 'svelte/elements';
-	interface Props {
-		onCheck?: MouseEventHandler<HTMLInputElement> | null;
-		selected: NPC[];
-        show: boolean;
-	}
-	let { onCheck, selected, show }: Props = $props();
-	const npcs: NPC[] = npc;
+  import npc from '#lib/data/npc.ts';
+  import type { NPC } from '#lib/data/types.ts';
+  interface Props {
+    onCheck: (name: string) => void;
+    selected: NPC[];
+    show: boolean;
+  }
+  let { onCheck, selected, show }: Props = $props();
+
+  const npcs: NPC[] = npc;
 </script>
 
-<div class={"sidebar-container" + (show ? ' show': '')}>
-	<h2>Select Cards to Display:</h2>
-	<ul>
-		{#each npcs as data, i (i)}
-			<li>
-				<button onclick={() => onCheck(data.name)}>
-					<input type="checkbox" checked={selected.some((c) => c.name === data.name)} />{data.name} <span class="tier-flag">Tier:{data.tier}</span></button
-				>
-			</li>
-		{/each}
-	</ul>
+<div class={'sidebar-container' + (show ? ' show' : '')}>
+  <h2>Select Cards to Display:</h2>
+  <ul>
+    {#each npcs as npc, i (i)}
+      <li>
+        <label>
+          <input
+            type="checkbox"
+            checked={selected.some((c) => c.name === npc.name)}
+            onchange={() => onCheck(npc.name)}
+          />
+          <i class="fa-sharp fa-solid fa-octagon-check is-checked"></i>
+          <i class="fa-sharp fa-regular fa-octagon is-unchecked"></i>
+          {npc.name}
+          <span class="tier-flag">Tier: {npc.tier}</span></label
+        >
+      </li>
+    {/each}
+  </ul>
 </div>
 
 <style lang="scss">
-	.sidebar-container {
-		--scale: var(--size, 8px);
-		background: #fff;
-		box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
-        display: none;
-		height: 100vh;
-		overflow-y: auto;
-		padding-top: 75px;
-		position: fixed;
-		right: 0;
-		top: 0;
-		width: 25vw;
+  .sidebar-container {
+    --scale: var(--size, 8px);
+    background: #fff;
+    box-shadow: 0 0 0 #0000;
+    box-sizing: border-box;
+    height: calc(100vh - var(--header-size));
+    overflow-y: auto;
+    padding: 0.5rem;
+    padding-top: 1rem;
+    position: fixed;
+    right: -25vw;
+    top: var(--header-size);
+    width: 25vw;
+    transition:
+      right 250ms,
+      box-shadow 200ms;
+    transition-timing-function: ease-out;
 
-        &.show {
-            display: block;
+    &.show {
+      right: 0;
+      box-shadow: -0.5rem 0 1.5rem #0008;
+    }
+    h2 {
+      color: var(--button-color, var(--navy));
+      font: bold 1.5rem / 1 'Elektra Medium Pro';
+      margin: 0;
+    }
+    ul {
+      --color: var(--minion);
+      display: grid;
+      gap: 0.25rem;
+      list-style-type: none;
+      padding: 0;
+
+      label {
+        align-items: center;
+        background-color: var(--sidebar-item-bg, #fff);
+        border: 2px solid;
+        border-radius: calc(2.25 * var(--scale, 1rem));
+        box-sizing: border-box;
+        color: var(--color);
+        corner-shape: bevel;
+        cursor: pointer;
+        display: flex;
+        font: 1rem / 1.5 'Elektra Medium Pro';
+        gap: 0.5rem;
+        justify-content: flex-start;
+        overflow: hidden;
+        padding: 0.25rem;
+        padding-right: 0.75rem;
+
+        .is-checked {
+          display: none;
         }
-		h2 {
-			color: var(--button-color, var(--navy));
-			font: bold 1.5rem / 1 'Elektra Medium Pro';
-			margin: 10px;
-		}
-		ul {
-			list-style-type: none;
-			padding-inline-start: 0px;
 
-			button {
-                align-items: center;
-				background-color: var(--tile-header-bg, var(--minion));
-                    border: 0px;
-				border-radius: calc(2.25 * var(--scale, 1rem));
-				box-sizing: border-box;
-				color: #fff;
-				corner-shape: bevel;
-                cursor: pointer;
-				display: flex;
-				font: 1rem / 1.5 'Elektra Medium Pro';
-				justify-content: flex-start;
-				margin: 5px;
-				overflow: hidden;
-				padding: 6px 1em;
-				width: calc(100% - 10px);
+        &:hover {
+          --sidebar-item-bg: var(--navy);
+          border-color: var(--navy);
+          color: #fff;
+        }
 
-				input {
-					height: 15px;
-					width: 15px;
-				}
+        &:has(input:checked) {
+          color: #fff;
+          .is-checked {
+            display: block;
+          }
+          .is-unchecked {
+            display: none;
+          }
+          &:not(:hover) {
+            --sidebar-item-bg: var(--minion);
+          }
+        }
 
-                .tier-flag {
-                    font-size: 0.85rem;
-                    margin-left: 10px;
-                }
+        input {
+          display: none;
+        }
 
-                &:hover {
-                    background-color: var(--button-color, var(--navy));
-                }
-			}
-		}
-	}
+        .tier-flag {
+          font-size: 0.85rem;
+          margin-left: auto;
+        }
+      }
+    }
+  }
 </style>
