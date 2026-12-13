@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { NPC } from '$lib/data/types';
+	import type { NPC } from '#lib/data/types';
 	import Characteristic from './Characteristic.svelte';
 	import Dice from './Dice.svelte';
 	import SpecTitle from './SpecTitle.svelte';
@@ -117,7 +117,7 @@
 	}
 	.card {
 		--scale: var(--size, 8px);
-		--bg: url('$lib/assets/bg/card.jpg');
+		--bg: url('#lib/assets/bg/card.jpg');
 		aspect-ratio: 2.5/3.5;
 		background-image: var(--type-bg, var(--bg)), var(--bg);
 		background-repeat: no-repeat;
@@ -130,11 +130,11 @@
 		&.minion,
 		&.operator {
 			--color: var(--minion);
-			--type-bg: url('$lib/assets/bg/minion.png');
+			--type-bg: url('#lib/assets/bg/minion.png');
 		}
 		&.rival {
 			--color: var(--rival);
-			--type-bg: url('$lib/assets/bg/rival.png');
+			--type-bg: url('#lib/assets/bg/rival.png');
 		}
 		&.nemesis {
 			--color: var(--nemesis);

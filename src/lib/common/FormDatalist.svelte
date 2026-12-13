@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { optionObj } from '$lib/data/types';
+	import type { optionObj } from '#lib/data/types';
 
 	interface Props {
 		options: optionObj[];
